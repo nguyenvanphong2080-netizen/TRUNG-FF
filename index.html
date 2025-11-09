@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NAGUKU NỨNG CAC 👙</title>
+  <style>
+    /* (CSS như phần trước, bạn giữ nguyên) */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0; padding: 0; background: #111; color: #eee;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh;
+      user-select: none;
+    }
+    .screen {
+      width: 320px; background: #222; padding: 20px; border-radius: 10px;
+      box-shadow: 0 0 10px #ff0077aa;
+      position: relative;
+    }
+    .hidden {display:none;}
+    h1,h2,h3 {margin: 0 0 10px;}
+    .small {font-size: 0.8em;}
+    .login-box input {
+      width: 100%; padding: 8px; border-radius: 5px; border: none;
+      margin: 6px 0 10px;
+      font-size: 1em;
+    }
+    .login-box button, .actions button {
+      width: 100%; padding: 10px; background: #ff0055; border: none;
+      color: #fff; font-weight: bold; font-size: 1em;
+      border-radius: 6px; cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .login-box button:hover, .actions button:hover {
+      background: #ff3399;
+    }
+    .brand h1 {font-size: 1.5em; text-align: center; margin-bottom: 5px;}
+    .admin {text-align: center; font-style: italic; color: #f06;}
+    .blinker {
+      text-align: center; color: #ff3399;
+      font-weight: bold;
+      animation: blink 1s steps(2, start) infinite;
+      margin-top: 20px;
+    }
+    @keyframes blink {
+      50% {opacity: 0;}
+    }
+    .status-strip {
+      background: #330022;
+      padding: 8px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9em;
+      margin-bottom: 15px;
+    }
+    .device-info small, .device-info {
+      font-size: 0.85em; margin-top: 10px; color: #bbb;
+      word-break: break-word;
+    }
+    .functions {
+      margin-bottom: 15px;
+    }
+    .func-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .func {
+      background: #330022;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .func-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #555;
+      transition: .4s;
+      border-radius: 22px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #ff3399;
+    }
+    input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+    .actions button.small {
+      margin-top: 10px;
+      background: #660044;
+    }
+    /* Toast message */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #ff0077dd;
+      padding: 12px 20px;
+      border-radius: 6px;
+      color: white;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 9999;
+    }
+    .toast.hidden {
+      opacity: 0;
+    }
+    .toast:not(.hidden) {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    /* Rainbow blink for menu */
+    @keyframes rainbow {
+      0% {color:#ff0055;}
+      14% {color:#ff5500;}
+      28% {color:#ffaa00;}
+      42% {color:#aaff00;}
+      56% {color:#00ffaa;}
+      70% {color:#00aaff;}
+      84% {color:#5500ff;}
+      100% {color:#ff0055;}
+    }
+    .rainbow-text {
+      animation: rainbow 2s linear infinite;
+    }
+  </style>
+</head>
+<body>
+  <!-- Màn hình đăng nhập -->
+  <div id="login-screen" class="screen">
+    <div class="brand">
+      <h1>NAGUKU NỨNG CAC 👙</h1>
+      <p class="admin">Admin: ROSE 12C10👙</p>
+    </div>
+    <div class="login-box">
+      <label for="key-input">Nhập Key (bắt đầu bằng <strong>NARU-</strong>):</label>
+      <input id="key-input" placeholder="Nhập key của bạn..." autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" />
+      <button id="btn-validate">XÁC NHẬN</button>
+    </div>
+    <div class="device-info small">
+      <strong>Device UID:</strong> <span id="device-uid">Naru-nứng-cac</span><br>
+      <strong>Trình duyệt:</strong> <span id="device-browser"></span>
+    </div>
+    <div class="blinker">Đang chờ nhập key...</div>
+  </div>
+
+  <!-- Menu chính -->
+  <div id="menu-screen" class="screen hidden">
+    <header class="menu-header">
+      <h2 class="rainbow-text">MENEU — NAGUKU NỨNG CAC 👙</h2>
+      <div id="status-strip" class="status-strip">
+        <span id="key-status">Key: —</span>
+        <span id="key-expire">Hạn dùng: —</span>
+        <button id="btn-logout" class="small">Đăng xuất key</button>
+      </div>
+    </header>
+    <main class="menu-body">
+      <section class="device-panel">
+        <h3>Thông tin thiết bị</h3>
+        <ul>
+          <li><strong>UID:</strong> <span id="uid-panel">Naru-nứng-cac</span></li>
+          <li><strong>Trình duyệt:</strong> <span id="browser-panel"></span></li>
+          <li><strong>Ngôn ngữ:</strong> <span id="lang-panel"></span></li>
+        </ul>
+      </section>
+      <section class="functions">
+        <h3>Chức năng</h3>
+        <div class="func-grid">
+          <div class="func">
+            <div class="func-row"><span class="icon">🎯</span><span class="label">AIMBOT</span></div>
+            <label class="switch"><input type="checkbox" data-func="aimbot"><span class="slider"></span></label>
+          </div>
+          <div class="func">
+            <div class="func-row"><span class="icon">⚡</span><span class="label">NHẠY</span></div>
+            <label class="switch"><input type="checkbox" data-func="nhay"><span class="slider"></span></label>
+          </div>
+          <div class="func">
+            <div class="func-row"><span class="icon">💀</span><span class="label">AIMHEAD</span></div>
+            <label class="switch"><input type="checkbox" data-func="aimhead"><span class="slider"></span></label>
+          </div>
+          <div class="func">
+            <div class="func-row"><span class="icon">🎚️</span><span class="label">SENSI & NORECOI</span></div>
+            <label class="switch"><input type="checkbox" data-func="sensi"><span class="slider"></span></label>
+          </div>
+          <div class="func">
+            <div class="func-row"><span class="icon">🖼️</span><span class="label">PIXX LỐ</span></div>
+            <label class="switch"><input type="checkbox" data-func="pixxlo"><span class="slider"></span></label>
+          </div>
+          <div class="func">
+            <div class="func-row"><span class="icon">📉</span><span class="label">PIXX RUNG</span></div>
+            <label class="switch"><input type="checkbox" data-func="pixxrung"><span class="slider"></span></label>
+          </div>
+          <div class="func">
+            <div class="func-row"><span class="icon">🪢</span><span class="label">KÉO ĐẦM</span></div>
+            <label class="switch"><input type="checkbox" data-func="keodam"><span class="slider"></span></label>
+          </div>
+        </div>
+      </section>
+      <section class="actions">
+        <button id="open-ff">MỞ ỨNG DỤNG FREE FIRE</button>  
+      </section>
+    </main>
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
